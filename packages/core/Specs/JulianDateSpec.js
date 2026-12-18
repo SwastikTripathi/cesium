@@ -877,6 +877,24 @@ describe("Core/JulianDate", function () {
     expect(date).toEqual("0950-01-02T03:04:05.0123450Z");
   });
 
+  it("toIso8601 keeps nines when the dropped digits round up", function () {
+    let date = JulianDate.toIso8601(
+      JulianDate.fromIso8601("2020-01-01T00:00:59.9999Z"),
+      1,
+    );
+    expect(date).toEqual("2020-01-01T00:00:59.9Z");
+    date = JulianDate.toIso8601(
+      JulianDate.fromIso8601("2020-01-01T00:00:59.99999Z"),
+      3,
+    );
+    expect(date).toEqual("2020-01-01T00:00:59.999Z");
+    date = JulianDate.toIso8601(
+      JulianDate.fromIso8601("2020-01-01T00:00:00.9999999Z"),
+      6,
+    );
+    expect(date).toEqual("2020-01-01T00:00:00.999999Z");
+  });
+
   it("toIso8601 works with very small milliseconds", function () {
     let expectedDate, date;
 

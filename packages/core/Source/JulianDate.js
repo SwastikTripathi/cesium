@@ -812,10 +812,13 @@ class JulianDate {
     }
 
     //Forces milliseconds into a number with at least 3 digits to whatever the specified precision is.
-    millisecondStr = (millisecond * 0.01)
-      .toFixed(precision)
-      .replace(".", "")
-      .slice(0, precision);
+    const millisecondHundreds = (millisecond * 0.01).toFixed(precision);
+    // The extra digit rounds up to 10 when the kept digits are all nines, as 9.99999 is "10.000" with
+    // precision 3. Keep the nines, so 59.99999 seconds does not become 59.100.
+    millisecondStr =
+      Number(millisecondHundreds) >= 10
+        ? "9".repeat(precision)
+        : millisecondHundreds.replace(".", "").slice(0, precision);
     return `${year.toString().padStart(4, "0")}-${month
       .toString()
       .padStart(2, "0")}-${day.toString().padStart(2, "0")}T${hour

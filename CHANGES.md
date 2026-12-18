@@ -6,6 +6,7 @@
 
 #### Fixes :wrench:
 
+- Fixed `JulianDate.toIso8601` with a `precision` writing a fraction of a second near 1, such as 59.9999 seconds with precision 1, as `59.1` instead of `59.9`.
 - Fixed `HermitePolynomialApproximation.interpolateOrderZero` dropping higher-order terms from every component when one component, such as a constant one, has fewer nonzero divided differences. [#14161](https://github.com/CesiumGS/cesium/pull/14161)
 
 ### @cesium/engine
